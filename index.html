@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN" data-page="library" data-layout="desktop"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#272a27">
-<meta name="application-name" content="岩序"><meta name="application-version" content="1.3.0-rc.4">
+<meta name="application-name" content="岩序"><meta name="application-version" content="1.3.0-rc.5">
 <meta name="description" content="在照片上画出下一条攀岩线路，用真实三维岩点和可拖动的人体推敲构想。"><title>岩序 CRUX · 线路库</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2040%2040'%3E%3Crect%20width%3D'40'%20height%3D'40'%20rx%3D'6'%20fill%3D'%23252B26'%2F%3E%3Cpath%20d%3D'M20%204%2037%2035H3Z'%20fill%3D'%23C1D4B0'%2F%3E%3Cpath%20d%3D'M20%2010%2032%2032H20Z'%20fill%3D'%23252B26'%2F%3E%3C%2Fsvg%3E">
 
 
-<link rel="stylesheet" href="site.css?v=1.3.0-rc.4">
+<link rel="stylesheet" href="site.css?v=1.3.0-rc.5">
 </head><body>
 <header class="topbar">
   <button id="homeBtn" class="brand" aria-label="岩序首页"><span class="brandmark" aria-hidden="true">◭</span><strong>岩序</strong></button>
@@ -14,7 +14,7 @@
   <div class="header-actions"><a class="home-nav" href="#routes">线路库</a><span id="saveStatus" class="save-status" role="status"></span>
     <button id="routeCardButton" class="button subtle editor-only">方案卡</button>
     <button id="menuToggle" class="quiet" aria-expanded="false" aria-controls="projectMenu" aria-label="更多操作">⋯</button>
-    <div id="projectMenu" class="project-menu" hidden><button id="saveFile" class="editor-only">下载备份</button><button id="openFile" class="editor-only">导入备份</button><button id="demoBtn">岩点示例</button><button id="replayTutorial" class="editor-only">新手教程</button><button id="helpBtn">使用说明</button></div>
+    <div id="projectMenu" class="project-menu" hidden><button id="routeHistory" class="editor-only">历史版本</button><button id="saveFile" class="editor-only">下载备份</button><button id="openFile" class="editor-only">导入备份</button><button id="demoBtn">岩点示例</button><button id="replayTutorial" class="editor-only">新手教程</button><button id="helpBtn">使用说明</button></div>
   </div>
 </header>
 <main id="libraryPage" class="library-page">
@@ -56,14 +56,14 @@
   </section>
 </main>
 <div id="tutorialSpotlight" aria-hidden="true" hidden></div><aside id="tutorial" class="tutorial" aria-label="新手教程" aria-live="polite" hidden><strong id="tutorialTitle"></strong><p id="tutorialHint"></p><div><button id="tutorialSkip" class="quiet">跳过教程</button><button id="tutorialAction" class="button primary"></button></div></aside>
-<main id="editorPage" hidden><div class="projectbar"><div class="route-title"><input id="projectName" aria-label="线路名称" maxlength="100"><output id="routeGrade" class="route-grade" aria-label="拟定线路等级">正在估级…</output></div><div class="photo-actions"><button id="cropPhoto" class="button subtle">裁剪</button><button id="uploadBtn" class="button primary">换照片</button></div></div>
+<main id="editorPage" hidden><div class="projectbar"><div class="route-title"><input id="projectName" aria-label="线路名称" maxlength="100"><button id="gradeInfo" type="button" aria-haspopup="dialog" class="route-grade"><span id="routeGrade">正在估级…</span> <span class="grade-more">估级说明</span><span id="gradeMotion" hidden></span></button></div><div class="photo-actions"><button id="cropPhoto" class="button subtle">裁剪</button><button id="uploadBtn" class="button primary">换照片</button></div></div>
 <div class="workbench">
 <section class="stage">
   <div class="stagebar"><div class="segmented" role="group" aria-label="视图"><button data-view="sketch" aria-pressed="true" class="active">草图</button><button data-view="three" aria-pressed="false">3D</button><button data-view="split" aria-pressed="false">对照</button></div><button id="buildSketch" class="button generate" disabled><span id="buildLabel">生成岩点</span> <span id="pendingCount"></span> ↗</button></div>
   <div id="analysisBar" class="analysis-bar" hidden><div><span id="analysisMessage" role="status" aria-live="polite"></span><progress id="analysisProgress" aria-label="识别进度"></progress></div><button id="analysisFallback" class="button subtle" hidden>轻量识别</button><button id="analysisCancel" class="quiet">取消</button></div>
   <div class="canvas-grid" data-mode="split">
     <section class="viewport sketch-view"><div class="pane-heading"><span>照片</span><div id="drawModeBar" class="draw-mode-bar" role="group" aria-label="下一笔怎样成形"><button type="button" id="drawAsLine" aria-pressed="true">⌁ 抓边</button><button type="button" id="drawAsPatch" aria-pressed="false">▰ 整块</button></div><span id="photoLabel" hidden></span><button id="fitPhoto" class="text-button">全图</button></div><div id="sketchWrap" class="sketch-wrap"><canvas id="sketch" aria-label="照片绘画画布，单指画线，双指缩放和平移" tabindex="0"></canvas><div id="drawHint" hidden></div><div id="wallDrawBar" class="wall-draw-bar" hidden><div><strong id="wallDrawLabel">划分墙面</strong><span id="wallPointCount">点选至少 3 个角点</span></div><div class="draw-actions"><button id="undoPoint" class="quiet" aria-label="撤回一个角点">撤一点</button><button id="cancelWallDraw" class="quiet">取消</button><button id="finishWallDraw" class="button primary" disabled>完成分区</button></div></div></div></section>
-    <section class="viewport three-view"><div class="pane-heading"><span>3D</span><span id="holdCount" hidden></span></div><div id="threeWrap" class="three-wrap"><div id="threeError" hidden></div><div id="detailBar" class="detail-bar" hidden><button id="previousHold" aria-label="上一个岩点">‹</button><span id="detailTitle"></span><button id="nextHold" aria-label="下一个岩点">›</button><select id="detailHand" aria-label="查看岩点抓法"><option value="">只看岩点</option><option value="rw">右手抓法</option><option value="lw">左手抓法</option></select><button id="exitDetail" class="detail-exit">返回全墙</button></div><span id="detailHint" class="detail-hint" hidden>拖动旋转 · 双指或滚轮缩放</span><span id="poseHint" hidden></span><div id="placementBar" class="action-banner" hidden><strong>选大岩点上的安装位置</strong><button id="cancelPlacement" type="button">取消</button></div><div id="reachReadout" class="reach-readout" role="status" hidden></div><div class="view-cube" hidden><svg viewBox="0 0 80 80" tabindex="0" role="group" aria-label="视图立方体。点选面切换视角，拖动旋转。方向键选择左右上下，Home 正面，End 背面。"><title>点面切换视角 · 拖动旋转</title></svg></div><div class="camera-tools"><button id="gripView" hidden>看开口</button><button id="resetView" title="将整面墙放入画面">适合窗口 ⤢</button></div></div><div id="motionBar" class="motion-player" hidden>
+    <section class="viewport three-view"><div class="pane-heading"><span>3D</span><span id="holdCount" hidden></span></div><div id="threeWrap" class="three-wrap"><div id="threeError" hidden></div><div id="detailBar" class="detail-bar" hidden><button id="previousHold" aria-label="上一个岩点">‹</button><span id="detailTitle"></span><button id="nextHold" aria-label="下一个岩点">›</button><select id="detailHand" aria-label="查看岩点抓法"><option value="">只看岩点</option><option value="rw">右手抓法</option><option value="lw">左手抓法</option></select><button id="exitDetail" class="detail-exit">返回全墙</button></div><span id="detailHint" class="detail-hint" hidden>拖动旋转 · 双指或滚轮缩放</span><span id="poseHint" hidden></span><div id="placementBar" class="action-banner" hidden><strong>选大岩点上的安装位置</strong><button id="cancelPlacement" type="button">取消</button></div><div id="reachReadout" class="reach-readout" role="status" hidden></div><div class="view-cube" hidden><svg viewBox="0 0 80 80" tabindex="0" role="group" aria-label="视图立方体。点选面切换视角，拖动旋转。方向键选择左右上下，Home 正面，End 背面。"><title>点面切换视角 · 拖动旋转</title></svg></div><div class="camera-tools"><button id="gripView" hidden>看开口</button><button id="resetView" title="将整面墙放入画面">全墙</button><button id="actionView" title="放大当前姿势" hidden>当前动作</button></div></div><div id="motionBar" class="motion-player" hidden>
   <div class="player-caption"><strong id="playCaption" role="status"></strong><button id="editPlayingOrder">调整步骤</button><button id="exitMotion" aria-label="退出走法预览">退出</button></div>
   <span id="playPhase"></span><div id="dynoDemand" hidden></div>
   <div class="play-buttons"><button id="playPause" class="play-main">暂停</button><input id="playTime" type="range" min="0" max="1000" step="1" value="0" aria-label="走法预览进度"><button id="slowMotion" aria-pressed="false" aria-label="当前正常速度，点击切换半速">速度 1×</button><button id="watchGrip" aria-pressed="false">近看</button></div>
@@ -101,21 +101,45 @@
 <section id="bodyPanel" class="panel" hidden>
   <section class="auto-movement" aria-labelledby="autoTitle">
     <h2 id="autoTitle">走法预览</h2>
-    <p id="motionSummary"></p>
+    <div class="walk-row"><label>当前走法 <select id="walkChoice"><option>A</option><option>B</option></select></label><span id="walkOther"></span></div><p id="motionSummary"></p>
     <div class="auto-actions"><button id="runMotion" class="button primary">播放走法</button><button id="pickMotion" class="button subtle">编排走法</button></div>
+    <p id="walkResult" class="mark-status" role="status"></p>
     <p id="motionNote" class="mark-status" role="status"></p>
   </section>
   <section class="body-fit" aria-labelledby="bodyFitTitle">
     <div class="panel-title"><h2 id="bodyFitTitle">人体</h2><label class="toggle compact"><input id="bodyVisible" type="checkbox" checked>显示</label></div>
     <div class="two-fields"><label>身高 / cm<input id="bodyHeight" type="number" min="120" max="210" value="172"></label><label>臂展 / cm<input id="bodySpan" type="number" min="110" max="230" value="176"></label></div>
-    <button id="focusBody" class="text-button">拖动人体调姿</button>
+    <div class="body-tools"><button id="focusBody" class="text-button">拖动人体调姿</button><button id="compareBuilds" class="text-button">对比身高与臂展</button></div>
   </section>
 </section>
 </aside></div>
 </main><input id="photoInput" type="file" accept="image/*" hidden><input id="projectInput" type="file" accept=".json,application/json" hidden><div id="toast" class="toast" role="status" hidden></div>
+<dialog id="gradeDialog" class="workflow-dialog" aria-labelledby="gradeTitle">
+  <div class="dialog-heading"><h2 id="gradeTitle">线路参考难度</h2><button class="quiet" id="gradeClose">关闭</button></div>
+  <strong id="gradeEstimate"></strong><p id="gradeReason"></p>
+  <p class="mark-status">按身高 172 cm、臂展 176 cm 估算。模型会尝试跳点和不同支撑，未逐一约束指定手脚与脚法。实际等级需试攀确认。</p>
+  <h3>当前走法</h3><p id="gradeWalk"></p>
+</dialog>
+<dialog id="sizeDialog" class="workflow-dialog" aria-labelledby="sizeTitle">
+  <div class="dialog-heading"><h2 id="sizeTitle">对比身高与臂展</h2><button id="compareClose" class="quiet">关闭</button></div>
+  <p id="comparisonWalk"></p>
+  <div class="two-fields"><label>对照身高 / cm<input required id="compareHeight" type="number" min="120" max="210"></label><label>对照臂展 / cm<input required id="compareSpan" type="number" min="110" max="230"></label></div>
+  <div aria-live="polite"><p id="compareFirst"></p><p id="compareSecond"></p></div>
+  <p class="mark-status">按同一套走法分别模拟。结果只说明模型能否生成连续动作。</p>
+  <button id="compareRun" class="button primary">开始对比</button>
+</dialog>
+<dialog id="conflictDialog" class="workflow-dialog" aria-labelledby="conflictTitle">
+  <div class="dialog-heading"><h2 id="conflictTitle">线路有更新</h2></div>
+  <p id="conflictText"></p><p>当前修改还在这个窗口。加载新版会放弃本窗口的修改，另存副本可保留两份。</p>
+  <div class="choice-list"><button id="conflictCopy" class="button primary">另存副本</button><button id="conflictLoad" class="button subtle">加载新版</button><button id="conflictLater" class="quiet">继续编辑</button></div>
+</dialog>
+<dialog id="historyDialog" class="workflow-dialog" aria-labelledby="historyTitle">
+  <div class="dialog-heading"><h2 id="historyTitle">历史版本</h2><button id="historyClose" class="quiet">关闭</button></div>
+  <p>最近的本机版本可恢复为副本，原线路会保留。</p><div id="historyList" class="choice-list"></div>
+</dialog>
 <dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-heading"><h2 id="helpTitle">画第一条线路</h2><button id="closeHelp" class="quiet" aria-label="关闭说明">×</button></div><ol class="welcome-steps"><li><strong>上传照片</strong><span>选「直接画岩点」就能动笔。有折角时再调整；给已有线路加照片会保留标注。</span></li><li><strong>画出岩点</strong><span>手绘或拖直线画抓边，圈色块画整块。点「生成岩点」后可换造型。</span></li><li><strong>转动查看</strong><span>选编号 →「放大岩点」。拖动旋转，双指缩放；在大岩点表面还可以加打钉点。</span></li></ol><p>项目自动保存在本机。在「动作」中播放走法，或直接拖动人体调姿。</p><button id="helpDemo" class="button primary wide">先用示例试一遍</button><button id="startBtn" class="button subtle wide">新建线路</button></dialog>
 <dialog id="cropDialog" class="crop-dialog" aria-labelledby="cropTitle"><div class="dialog-heading"><h2 id="cropTitle">裁剪照片</h2><button data-crop="reset" class="quiet">恢复全图</button></div><canvas aria-label="拖动四角裁剪照片，拖框内移动裁剪范围"></canvas><div class="dialog-actions"><span role="status"></span><button data-crop="cancel" class="button subtle">取消</button><button data-crop="apply" class="button primary">确认裁剪</button></div></dialog>
-<dialog id="photoStartDialog" class="workflow-dialog" aria-labelledby="photoStartTitle"><div class="dialog-heading"><h2 id="photoStartTitle">照片已放好</h2></div><div class="choice-list"><button id="startFlat" class="button primary">直接画岩点</button><button id="startFolds" class="button subtle">调墙面折角</button></div><p class="microcopy">也可以先画，再到「墙体」里加折角。</p></dialog>
+<dialog id="photoStartDialog" class="workflow-dialog" aria-labelledby="photoStartTitle"><div class="dialog-heading"><h2 id="photoStartTitle">照片已放好</h2></div><div class="choice-list"><button id="startFlat" class="button primary">直接画岩点</button><button id="startFolds" class="button subtle">调墙面折角</button></div><p class="microcopy">也可以先画，再到「墙面」里加折角。</p></dialog>
 <dialog id="libraryActionDialog" class="workflow-dialog" aria-labelledby="libraryActionTitle"><div class="dialog-heading"><h2 id="libraryActionTitle"></h2></div><p id="libraryActionHint"></p><label id="routeRenameField" class="field-label">线路名称<input id="routeRename" maxlength="100" autocomplete="off"></label><p id="libraryActionStatus" role="status"></p><div class="dialog-actions"><button id="libraryActionCancel" class="button subtle">取消</button><button id="libraryActionGo" class="button primary">保存名称</button></div></dialog>
 <dialog id="trashDialog" class="workflow-dialog" aria-labelledby="trashTitle"><div class="dialog-heading"><h2 id="trashTitle">最近删除</h2><button id="trashClose" class="quiet">关闭</button></div><div id="trashList"></div><p id="trashStatus" role="status"></p></dialog>
 <dialog id="motionOrderDialog" class="motion-order" aria-labelledby="orderTitle" aria-describedby="orderHint">
@@ -128,12 +152,12 @@
     <div id="orderStepTools" class="order-edit" hidden>
       <div class="step-modes" role="group" aria-label="当前步骤的动作"><button data-step-mode="steady">静态</button><button data-step-mode="dynamic">动态</button></div>
       <fieldset class="step-feet"><legend id="orderFeetLabel">发力前脚点</legend><div class="step-settings"><label>左脚<select id="orderLeftFoot" aria-label="左脚岩点"></select></label><label>右脚<select id="orderRightFoot" aria-label="右脚岩点"></select></label></div></fieldset>
-      <div class="step-settings"><label>脚法<select id="orderFootwork"><option value="">自动</option><option value="smear">蹭墙</option><option value="heel-hook">挂脚跟</option><option value="toe-hook">勾脚尖</option></select></label><label id="orderLaunchField" hidden>起跳<select id="orderLaunch"><option value="">常规</option><option value="deep">深蹲</option><option value="quick">快速</option></select></label></div>
+      <div class="step-settings"><label>左脚法<select id="techlf"><option value="">自动</option><option value="stand">普通踩点</option><option value="heel-hook">挂脚跟</option><option value="toe-hook">勾脚尖</option></select></label><label>右脚法<select id="techrf"><option value="">自动</option><option value="stand">普通踩点</option><option value="heel-hook">挂脚跟</option><option value="toe-hook">勾脚尖</option></select></label></div><div class="step-settings"><label><span id="orderHandLabel">用手</span><select id="orderHand"><option value="">自动</option><option value="lw">左手</option><option value="rw">右手</option><option value="match">并手</option></select></label><label>脚法<select id="orderFootwork"><option value="">自动</option><option value="smear">蹭墙</option><option value="heel-hook">挂脚跟</option><option value="toe-hook">勾脚尖</option></select></label><label id="orderLaunchField" hidden>起跳<select id="orderLaunch"><option value="">常规</option><option value="deep">深蹲</option><option value="quick">快速</option></select></label></div>
       <button id="orderRemove" class="quiet" aria-label="移除当前步骤">删这步</button>
       <button id="orderDone" class="quiet">继续加点</button>
     </div>
   </div>
-  <footer class="order-footer"><button id="orderUndo" class="quiet" disabled>撤回</button><button id="orderAuto" class="text-button" hidden>自动排点</button><button id="orderSave" class="button primary">保存走法</button></footer>
+  <p id="stepIssue" role="alert" hidden></p><footer class="order-footer"><button id="orderUndo" class="quiet" disabled>撤回</button><button id="orderAuto" class="text-button" hidden>自动排点</button><button id="orderSave" class="button primary">保存走法</button></footer>
 </dialog>
 <dialog id="photoTools" class="workflow-dialog photo-tools" aria-labelledby="photoToolTitle"><div class="dialog-heading"><h2 id="photoToolTitle">照片</h2><button id="photoToolCancel" class="quiet">取消</button></div><p id="photoToolHint"></p><canvas id="photoToolCanvas" aria-label="照片对齐或两点标定画布"></canvas><div id="photoAlignControls" class="photo-tool-row"><label for="photoScale">缩放 <output id="photoScaleOut">100%</output></label><input type="range" id="photoScale" min="20" max="400" step="1" value="100"><button id="photoAlignReset" class="quiet">居中</button></div><div id="photoMeasureControls" class="photo-tool-row"><label for="realMetres">实测距离 / 米</label><input type="number" inputmode="decimal" id="realMetres" min=".01" max="40" step="any" placeholder="例如 1.20"><button id="photoUndoPoint" class="quiet">撤一点</button></div><p id="photoToolStatus" role="status"></p><div class="choice-list"><button id="photoToolApply" class="button primary"></button><button id="photoAsNew" class="button subtle">用照片另建线路</button></div></dialog>
-<script type="module" src="app.js?v=1.3.0-rc.4"></script></body></html>
+<script type="module" src="app.js?v=1.3.0-rc.5"></script></body></html>
