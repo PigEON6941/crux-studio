@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN" data-page="library" data-layout="desktop"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#272a27">
-<meta name="application-name" content="岩序"><meta name="application-version" content="1.3.0-rc.7">
+<meta name="application-name" content="岩序"><meta name="application-version" content="1.3.0-rc.8">
 <meta name="description" content="在照片上画出下一条攀岩线路，用真实三维岩点和可拖动的人体推敲构想。"><title>岩序 CRUX · 线路库</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2040%2040'%3E%3Crect%20width%3D'40'%20height%3D'40'%20rx%3D'6'%20fill%3D'%23252B26'%2F%3E%3Cpath%20d%3D'M20%204%2037%2035H3Z'%20fill%3D'%23C1D4B0'%2F%3E%3Cpath%20d%3D'M20%2010%2032%2032H20Z'%20fill%3D'%23252B26'%2F%3E%3C%2Fsvg%3E">
 
 
-<link rel="stylesheet" href="site.css?v=1.3.0-rc.7">
+<link rel="stylesheet" href="site.css?v=1.3.0-rc.8">
 </head><body>
 <header class="topbar">
   <button id="homeBtn" class="brand" aria-label="岩序首页"><span class="brandmark" aria-hidden="true">◭</span><strong>岩序</strong></button>
@@ -101,7 +101,12 @@
 <section id="bodyPanel" class="panel" hidden>
   <section class="auto-movement" aria-labelledby="autoTitle">
     <h2 id="autoTitle">走法预览</h2>
-    <div class="walk-row"><label>当前走法 <select id="walkChoice"><option>A</option><option>B</option></select></label><span id="walkOther"></span></div><p id="motionSummary"></p>
+    <div class="walk-row">
+      <label for="walkChoice">当前走法</label>
+      <select id="walkChoice"></select>
+      <button id="newWalk" class="button subtle" type="button"><span aria-hidden="true">＋</span>新建走法</button>
+    </div>
+    <p id="motionSummary" role="status"></p>
     <div class="auto-actions"><button id="runMotion" class="button primary">播放走法</button><button id="pickMotion" class="button subtle">编排走法</button></div>
     <p id="walkResult" class="mark-status" role="status"></p>
     <p id="motionNote" class="mark-status" role="status"></p>
@@ -142,6 +147,13 @@
 <dialog id="photoStartDialog" class="workflow-dialog" aria-labelledby="photoStartTitle"><div class="dialog-heading"><h2 id="photoStartTitle">照片已放好</h2></div><div class="choice-list"><button id="startFlat" class="button primary">直接画岩点</button><button id="startFolds" class="button subtle">调墙面折角</button></div><p class="microcopy">也可以先画，再到「墙面」里加折角。</p></dialog>
 <dialog id="libraryActionDialog" class="workflow-dialog" aria-labelledby="libraryActionTitle"><div class="dialog-heading"><h2 id="libraryActionTitle"></h2></div><p id="libraryActionHint"></p><label id="routeRenameField" class="field-label">线路名称<input id="routeRename" maxlength="100" autocomplete="off"></label><p id="libraryActionStatus" role="status"></p><div class="dialog-actions"><button id="libraryActionCancel" class="button subtle">取消</button><button id="libraryActionGo" class="button primary">保存名称</button></div></dialog>
 <dialog id="trashDialog" class="workflow-dialog" aria-labelledby="trashTitle"><div class="dialog-heading"><h2 id="trashTitle">最近删除</h2><button id="trashClose" class="quiet">关闭</button></div><div id="trashList"></div><p id="trashStatus" role="status"></p></dialog>
+<dialog id="newWalkDialog" class="workflow-dialog" aria-labelledby="newWalkTitle">
+  <div class="dialog-heading"><h2 id="newWalkTitle">新建走法</h2><button id="cancelWalk" type="button" class="quiet">取消</button></div>
+  <div class="walk-actions">
+    <button type="button" id="copyWalk" class="button primary">复制当前走法</button>
+    <button type="button" id="blankWalk" class="button subtle">从空白开始</button>
+  </div>
+</dialog>
 <dialog id="motionOrderDialog" class="motion-order" aria-labelledby="orderTitle" aria-describedby="orderHint">
   <div class="dialog-heading"><h2 id="orderTitle">编排走法</h2><button id="orderCancel" class="quiet">取消</button></div>
   <div class="order-workspace">
@@ -161,4 +173,4 @@
 </dialog>
 <dialog id="photoTools" class="workflow-dialog photo-tools" aria-labelledby="photoToolTitle"><div class="dialog-heading"><h2 id="photoToolTitle">照片</h2><button id="photoToolCancel" class="quiet">取消</button></div><p id="photoToolHint"></p><canvas id="photoToolCanvas" aria-label="照片对齐或两点标定画布"></canvas><div id="photoAlignControls" class="photo-tool-row"><label for="photoScale">缩放 <output id="photoScaleOut">100%</output></label><input type="range" id="photoScale" min="20" max="400" step="1" value="100"><button id="photoAlignReset" class="quiet">居中</button></div><div id="photoMeasureControls" class="photo-tool-row"><label for="realMetres">实测距离 / 米</label><input type="number" inputmode="decimal" id="realMetres" min=".01" max="40" step="any" placeholder="例如 1.20"><button id="photoUndoPoint" class="quiet">撤一点</button></div><p id="photoToolStatus" role="status"></p><div class="choice-list"><button id="photoToolApply" class="button primary"></button><button id="photoAsNew" class="button subtle">用照片另建线路</button></div></dialog>
 <div id="editorLoad" role="status" hidden>正在打开工作台…</div>
-<script type="module" src="app.js?v=1.3.0-rc.7"></script></body></html>
+<script type="module" src="app.js?v=1.3.0-rc.8"></script></body></html>
