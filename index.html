@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN" data-page="library" data-layout="desktop"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#272a27">
-<meta name="application-name" content="岩序"><meta name="application-version" content="1.3.0-rc.8">
+<meta name="application-name" content="岩序"><meta name="application-version" content="1.3.0-rc.9">
 <meta name="description" content="在照片上画出下一条攀岩线路，用真实三维岩点和可拖动的人体推敲构想。"><title>岩序 CRUX · 线路库</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2040%2040'%3E%3Crect%20width%3D'40'%20height%3D'40'%20rx%3D'6'%20fill%3D'%23252B26'%2F%3E%3Cpath%20d%3D'M20%204%2037%2035H3Z'%20fill%3D'%23C1D4B0'%2F%3E%3Cpath%20d%3D'M20%2010%2032%2032H20Z'%20fill%3D'%23252B26'%2F%3E%3C%2Fsvg%3E">
 
 
-<link rel="stylesheet" href="site.css?v=1.3.0-rc.8">
+<link rel="stylesheet" href="site.css?v=1.3.0-rc.9">
 </head><body>
 <header class="topbar">
   <button id="homeBtn" class="brand" aria-label="岩序首页"><span class="brandmark" aria-hidden="true">◭</span><strong>岩序</strong></button>
@@ -107,11 +107,11 @@
       <button id="newWalk" class="button subtle" type="button"><span aria-hidden="true">＋</span>新建走法</button>
     </div>
     <p id="motionSummary" role="status"></p>
-    <div class="auto-actions"><button id="runMotion" class="button primary">播放走法</button><button id="pickMotion" class="button subtle">编排走法</button></div>
+    <div class="auto-actions"><button id="runMotion" class="button primary">播放走法</button><button id="pickMotion" class="button subtle">编排走法</button><button type="button" id="toggleBodySettings" class="button subtle" aria-expanded="false" aria-controls="bodySettings">人体设置</button></div>
     <p id="walkResult" class="mark-status" role="status"></p>
     <p id="motionNote" class="mark-status" role="status"></p>
   </section>
-  <section class="body-fit" aria-labelledby="bodyFitTitle">
+  <section id="bodySettings" class="body-fit" aria-labelledby="bodyFitTitle">
     <div class="panel-title"><h2 id="bodyFitTitle">人体</h2><label class="toggle compact"><input id="bodyVisible" type="checkbox" checked>显示</label></div>
     <div class="two-fields"><label>身高 / cm<input id="bodyHeight" type="number" min="120" max="210" value="172"></label><label>臂展 / cm<input id="bodySpan" type="number" min="110" max="230" value="176"></label></div>
     <div class="body-tools"><button id="focusBody" class="text-button">拖动人体调姿</button><button id="compareBuilds" class="text-button">对比身高与臂展</button></div>
@@ -173,4 +173,4 @@
 </dialog>
 <dialog id="photoTools" class="workflow-dialog photo-tools" aria-labelledby="photoToolTitle"><div class="dialog-heading"><h2 id="photoToolTitle">照片</h2><button id="photoToolCancel" class="quiet">取消</button></div><p id="photoToolHint"></p><canvas id="photoToolCanvas" aria-label="照片对齐或两点标定画布"></canvas><div id="photoAlignControls" class="photo-tool-row"><label for="photoScale">缩放 <output id="photoScaleOut">100%</output></label><input type="range" id="photoScale" min="20" max="400" step="1" value="100"><button id="photoAlignReset" class="quiet">居中</button></div><div id="photoMeasureControls" class="photo-tool-row"><label for="realMetres">实测距离 / 米</label><input type="number" inputmode="decimal" id="realMetres" min=".01" max="40" step="any" placeholder="例如 1.20"><button id="photoUndoPoint" class="quiet">撤一点</button></div><p id="photoToolStatus" role="status"></p><div class="choice-list"><button id="photoToolApply" class="button primary"></button><button id="photoAsNew" class="button subtle">用照片另建线路</button></div></dialog>
 <div id="editorLoad" role="status" hidden>正在打开工作台…</div>
-<script type="module" src="app.js?v=1.3.0-rc.8"></script></body></html>
+<script type="module" src="app.js?v=1.3.0-rc.9"></script></body></html>
